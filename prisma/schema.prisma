@@ -1,0 +1,44 @@
+// prisma/schema.prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Enum para o status dos pedidos, garantindo consistência
+enum Status {
+  PENDENTE
+  EM_PRODUCAO
+  APROVADO
+  CONCLUIDO
+}
+
+// Enum para os níveis de acesso dos usuários
+enum Acesso {
+  ADMIN
+  OPERADOR
+  VISUALIZADOR
+}
+
+// Modelo para a tabela de Pedidos
+model Pedido {
+  id          Int      @id @default(autoincrement())
+  cliente     String
+  cpf         String
+  descricao   String
+  valor       Float
+  status      Status   @default(PENDENTE)
+  dataCriacao DateTime @default(now())
+  createdAt DateTime @default(now())
+}
+
+// Modelo para a tabela de Usuários
+model Usuario {
+  id    Int    @id @default(autoincrement())
+  email String @unique
+  senha String
+  acesso Acesso @default(VISUALIZADOR)
+}
